@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Dashboard - Omar Taher</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="dashboard-style.css">
+</head>
+<body>
+    
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="brand">
+                <div class="user-avatar" style="padding: 0;">
+                    <img src="Assets/Images/Meeeeeeeeeee.jpeg" 
+                        style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">
+                </div>
+                <span class="brand-text">Dashboard</span>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="#overview" class="nav-item active" data-page="overview">
+                <i class="fas fa-home"></i>
+                <span>Overview</span>
+            </a>
+            <a href="#clients" class="nav-item" data-page="clients">
+                <i class="fas fa-users"></i>
+                <span>Clients</span>
+                <span class="badge" id="newClientsBadge">0</span>
+            </a>
+            <a href="#analytics" class="nav-item" data-page="analytics">
+                <i class="fas fa-chart-line"></i>
+                <span>Analytics</span>
+            </a>
+            <a href="#settings" class="nav-item" data-page="settings">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <div class="user-profile">
+                <div class="user-avatar" style="padding: 0;">
+                    <img src="Assets/Images/Meeeeeeeeeee.jpeg" 
+                        style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">
+                </div>
+                <div class="user-info">
+                    <div class="user-name">Omar Taher</div>
+                    <div class="user-email">otaher237@gmail.com</div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        
+        <!-- Top Bar -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 class="page-title" id="pageTitle">Overview</h1>
+            </div>
+            
+            <div class="topbar-right">
+                <button class="refresh-btn" id="refreshBtn" title="Refresh Data">
+                    <i class="fas fa-sync-alt"></i>
+                </button>
+                
+                <button class="notifications-btn" id="notificationsBtn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge" id="notificationBadge">0</span>
+                </button>
+                
+                <button class="theme-toggle" id="themeToggle" title="Toggle Theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Pages Container -->
+        <div class="pages-container">
+            
+            <!-- Overview Page -->
+            <div class="page active" id="overviewPage">
+                
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon total">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Total Clients</div>
+                            <div class="stat-value" id="totalClients">0</div>
+                            <div class="stat-trend">
+                                <i class="fas fa-arrow-up"></i>
+                                <span id="totalTrend">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon new">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">New Requests</div>
+                            <div class="stat-value" id="newRequests">0</div>
+                            <div class="stat-trend">
+                                <i class="fas fa-arrow-up"></i>
+                                <span id="newTrend">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon progress">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">In Progress</div>
+                            <div class="stat-value" id="inProgress">0</div>
+                            <div class="stat-trend">
+                                <i class="fas fa-arrow-up"></i>
+                                <span id="progressTrend">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon completed">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Completed</div>
+                            <div class="stat-value" id="completedProjects">0</div>
+                            <div class="stat-trend">
+                                <i class="fas fa-arrow-up"></i>
+                                <span id="completedTrend">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Row -->
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Project Types Distribution</h3>
+                            <select class="chart-filter" id="projectTypeFilter">
+                                <option value="all">All Time</option>
+                                <option value="week">This Week</option>
+                                <option value="month" selected>This Month</option>
+                                <option value="year">This Year</option>
+                            </select>
+                        </div>
+                        <div class="chart-body">
+                            <canvas id="projectTypesChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Timeline Distribution</h3>
+                            <select class="chart-filter" id="timelineFilter">
+                                <option value="all">All Time</option>
+                                <option value="week">This Week</option>
+                                <option value="month" selected>This Month</option>
+                                <option value="year">This Year</option>
+                            </select>
+                        </div>
+                        <div class="chart-body">
+                            <canvas id="timelineChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Clients -->
+                <div class="recent-clients-card">
+                    <div class="card-header">
+                        <h3>Recent Clients</h3>
+                        <a href="#clients" class="view-all-link" data-page="clients">View All →</a>
+                    </div>
+                    <div class="card-body">
+                        <div class="clients-table-wrapper">
+                            <table class="clients-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Phone</th>
+                                        <th>Project Type</th>
+                                        <th>Timeline</th>
+                                        <th>Status</th>
+                                        <th>Date</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentClientsBody">
+                                    <tr>
+                                        <td colspan="8" class="no-data">
+                                            <i class="fas fa-inbox"></i>
+                                            <p>No clients yet</p>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Clients Page -->
+            <div class="page" id="clientsPage">
+                
+                <div class="page-header">
+                    <div class="page-header-left">
+                        <h2>All Clients</h2>
+                        <p class="page-subtitle">Manage and track all client requests</p>
+                    </div>
+                    <div class="page-header-right">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="Search clients..." id="clientSearch">
+                        </div>
+                        <select class="status-filter" id="statusFilter">
+                            <option value="all">All Status</option>
+                            <option value="New">New</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Completed">Completed</option>
+                            <option value="Cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="clients-grid" id="clientsGrid">
+                    <!-- Client cards will be inserted here -->
+                    <div class="no-data-large">
+                        <i class="fas fa-users"></i>
+                        <h3>No Clients Found</h3>
+                        <p>Client requests will appear here</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Analytics Page -->
+            <div class="page" id="analyticsPage">
+                
+                <div class="page-header">
+                    <h2>Analytics & Insights</h2>
+                    <p class="page-subtitle">Detailed analysis of your client data</p>
+                </div>
+
+                <div class="analytics-grid">
+                    
+                    <div class="analytics-card wide">
+                        <div class="card-header">
+                            <h3>Requests Over Time</h3>
+                            <select class="chart-filter" id="requestsTimeFilter">
+                                <option value="week">Last 7 Days</option>
+                                <option value="month" selected>Last 30 Days</option>
+                                <option value="year">Last 12 Months</option>
+                            </select>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="requestsOverTimeChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="analytics-card">
+                        <div class="card-header">
+                            <h3>Top Project Types</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="top-list" id="topProjectTypes">
+                                <div class="no-data">No data available</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="analytics-card">
+                        <div class="card-header">
+                            <h3>Response Rate</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="response-stats">
+                                <div class="response-stat">
+                                    <div class="response-label">Average Response Time</div>
+                                    <div class="response-value" id="avgResponseTime">-</div>
+                                </div>
+                                <div class="response-stat">
+                                    <div class="response-label">Conversion Rate</div>
+                                    <div class="response-value" id="conversionRate">0%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Settings Page -->
+            <div class="page" id="settingsPage">
+                
+                <div class="page-header">
+                    <h2>Settings</h2>
+                    <p class="page-subtitle">Configure your dashboard preferences</p>
+                </div>
+
+                <div class="settings-grid">
+                    
+                    <div class="settings-card">
+                        <div class="settings-header">
+                            <i class="fas fa-cog"></i>
+                            <h3>Google Sheets Configuration</h3>
+                        </div>
+                        <div class="settings-body">
+                            <div class="form-group">
+                                <label>Google Apps Script URL</label>
+                                <input type="url" id="scriptUrl" placeholder="https://script.google.com/macros/s/...">
+                            </div>
+                            <button class="btn btn-primary" id="saveScriptUrl">
+                                <i class="fas fa-save"></i>
+                                Save Configuration
+                            </button>
+                            <button class="btn btn-secondary" id="testConnection">
+                                <i class="fas fa-plug"></i>
+                                Test Connection
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <div class="settings-header">
+                            <i class="fas fa-bell"></i>
+                            <h3>Notifications</h3>
+                        </div>
+                        <div class="settings-body">
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <div class="setting-label">Desktop Notifications</div>
+                                    <div class="setting-desc">Get notified about new clients</div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="desktopNotifications" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <div class="setting-label">Sound Alerts</div>
+                                    <div class="setting-desc">Play sound on new request</div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="soundAlerts" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <div class="setting-label">Auto Refresh</div>
+                                    <div class="setting-desc">Automatically check for new clients</div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="autoRefresh" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <div class="settings-header">
+                            <i class="fas fa-palette"></i>
+                            <h3>Appearance</h3>
+                        </div>
+                        <div class="settings-body">
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <div class="setting-label">Dark Mode</div>
+                                    <div class="setting-desc">Switch between light and dark theme</div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="darkModeToggle">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Client Details Modal -->
+    <div class="modal" id="clientModal">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-container">
+            <button class="modal-close" id="modalClose">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="modal-header">
+                <h2>Client Details</h2>
+            </div>
+            
+            <div class="modal-body" id="modalBody">
+                <!-- Client details will be inserted here -->
+            </div>
+            
+            <div class="modal-footer">
+                <button class="btn btn-whatsapp" id="contactWhatsApp">
+                    <i class="fab fa-whatsapp"></i>
+                    Contact on WhatsApp
+                </button>
+                <button class="btn btn-primary" id="sendEmail">
+                    <i class="fas fa-envelope"></i>
+                    Send Email
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="notification-toast" id="notificationToast">
+        <div class="toast-icon">
+            <i class="fas fa-bell"></i>
+        </div>
+        <div class="toast-content">
+            <div class="toast-title">New Client Request!</div>
+            <div class="toast-message"></div>
+        </div>
+        <button class="toast-close">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <p>Loading data...</p>
+    </div>
+
+    <script src="dashboard-script.js"></script>
+</body>
+</html>
